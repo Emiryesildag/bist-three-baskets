@@ -43,8 +43,8 @@ src/
 tests/test_sanity.py six hand-computed checks of the engine (all pass)
 docs/                specs written before testing (01–03) and the trial log (04); Turkish
 results/             JSON outputs and figures (results/figures/*.png)
-dashboard/           CSV data and the dashboard page source (the page runs inside Claude's Data artifact
-                     runtime, so it cannot be opened locally: use the live link or the PDF in deliverables/)
+dashboard/           CSV data behind the dashboard and its page source (the page needs its hosting runtime,
+                     so it does not open locally: see deliverables/Three_Baskets_Dashboard.pdf)
 ```
 
 ## How to reproduce
@@ -85,7 +85,6 @@ about 33 configurations were tried in Turkey, all logged; Brazil FX data (BRL=X)
 
 - `deliverables/Three_Baskets_Report.docx` / `.pdf` — final report
 - `deliverables/Three_Baskets_Slides.pptx` — 10-minute presentation (speaker notes included)
-- `deliverables/Three_Baskets_Dashboard.pdf` — dashboard export
-- Live dashboard: https://claude.ai/artifact/NLRhxHfryFeSegpvxjLQhL
-  (to rebuild its data locally: `python src/export_dashboard.py` writes the CSVs in `dashboard/`)
+- `deliverables/Three_Baskets_Dashboard.pdf` — results dashboard (Turkey and Brazil curves, drawdowns, period table,
+  versions, crises, allocation, 2025 simulation). Its data: `python src/export_dashboard.py` writes the CSVs in `dashboard/`
 
