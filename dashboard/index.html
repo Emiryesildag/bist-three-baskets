@@ -1,0 +1,278 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.tb{display:flex;flex-direction:column;gap:var(--cds-gap-lg);font-variant-numeric:tabular-nums}
+.tb h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.tb .lede{color:var(--color-fg-muted);margin:0;max-width:62em}
+.tb .lede b{color:var(--color-fg)}
+.tb .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--cds-gap-md)}
+.tb .card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.tb .card h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.tb .card .sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-sm)}
+.tb .kpi .lbl{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0}
+.tb .kpi .big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:var(--cds-gap-xs) 0}
+.tb .kpi .cmp{font-size:var(--cds-font-size-caption);margin:0}
+.tb .good{color:var(--color-ok)} .tb .bad{color:var(--color-bad)}
+.tb .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:var(--cds-gap-md)}
+.tb .chart{position:relative;min-height:280px}
+.tb .chart svg{display:block;width:100%}
+.tb .chart text{fill:var(--cds-text-secondary);font-size:11px}
+.tb .tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:12px;white-space:nowrap;z-index:2}
+.tb .legend{display:flex;gap:var(--cds-gap-md);flex-wrap:wrap;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-xs)}
+.tb .sw{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.tb .tw{overflow-x:auto}
+.tb table{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body)}
+.tb th{text-align:left;font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.tb td{padding:6px 8px;border-bottom:1px solid var(--color-border-line)}
+.tb td.n,.tb th.n{text-align:right}
+.tb tr.hl td{font-weight:var(--cds-font-weight-medium)}
+.tb details{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.tb details p{margin:var(--cds-gap-xs) 0}
+</style>
+<div class="tb">
+<header id="top">
+<h1>Three Baskets: relative momentum for the Turkish investor</h1>
+<p class="lede">Each month-end the v7 rule holds whichever of BIST 100, US dollars or the lira money market rose most over the last 3 months. All returns are in US dollars after costs. After 2016 its deepest fall in Turkey was <b data-draw="tr-dd" data-source="summary" data-field="v7_maxdd" data-where="country=Turkey&amp;period=2016%E2%80%932025">—</b> against <b data-draw="tr-dd-bh" data-source="summary" data-field="index_maxdd" data-where="country=Turkey&amp;period=2016%E2%80%932025">—</b> for the index; on Brazil, run once with the frozen rule, full-period Sharpe was <b data-draw="br-sh" data-source="summary" data-field="v7_sharpe" data-where="country=Brazil&amp;period=Full%20period">—</b> against <b data-draw="br-sh-bh" data-source="summary" data-field="index_sharpe" data-where="country=Brazil&amp;period=Full%20period">—</b>.</p>
+</header>
+
+<section class="kpis">
+<div class="card kpi" id="kpi-tr-sharpe" data-embeddable><p class="lbl">Turkey · Sharpe 2016–2025</p><p class="big dash-skeleton" data-draw="k1" data-source="summary" data-field="v7_sharpe" data-where="country=Turkey&amp;period=2016%E2%80%932025">—</p><p class="cmp">BIST 100 buy &amp; hold: <span data-draw="k1b" data-source="summary" data-field="index_sharpe" data-where="country=Turkey&amp;period=2016%E2%80%932025">—</span></p></div>
+<div class="card kpi" id="kpi-tr-dd" data-embeddable><p class="lbl">Turkey · max drawdown 2016–2025</p><p class="big dash-skeleton" data-draw="k2" data-source="summary" data-field="v7_maxdd" data-where="country=Turkey&amp;period=2016%E2%80%932025">—</p><p class="cmp">BIST 100 buy &amp; hold: <span data-draw="k2b" data-source="summary" data-field="index_maxdd" data-where="country=Turkey&amp;period=2016%E2%80%932025">—</span></p></div>
+<div class="card kpi" id="kpi-br-sharpe" data-embeddable><p class="lbl">Brazil · Sharpe 2006–2025</p><p class="big dash-skeleton" data-draw="k3" data-source="summary" data-field="v7_sharpe" data-where="country=Brazil&amp;period=Full%20period">—</p><p class="cmp">Ibovespa buy &amp; hold: <span data-draw="k3b" data-source="summary" data-field="index_sharpe" data-where="country=Brazil&amp;period=Full%20period">—</span></p></div>
+<div class="card kpi" id="kpi-2025" data-embeddable><p class="lbl">100,000 TL from 2 Jan 2025 · v7 at year-end</p><p class="big dash-skeleton" data-draw="k4" data-source="sim2025" data-field="v7" data-row="248">—</p><p class="cmp">BIST 100: <span data-draw="k4b" data-source="sim2025" data-field="BIST 100 buy &amp; hold" data-row="248">—</span> · money market: <span data-draw="k4c" data-source="sim2025" data-field="TRY money market" data-row="248">—</span></p></div>
+</section>
+
+<section class="grid2">
+<div class="card" id="growth-turkey" data-embeddable>
+<h2>Turkey: growth of $1</h2>
+<p class="sub">USD, log scale, monthly. Dashed line: start of the out-of-sample period (2016).</p>
+<p class="legend"><span><i class="sw" style="background:var(--cds-chart-muted)"></i>BIST 100 buy &amp; hold</span><span><i class="sw sw0"></i>v7</span></p>
+<div class="chart" data-draw="growth-tr" data-source="growth"></div>
+</div>
+<div class="card" id="growth-brazil" data-embeddable>
+<h2>Brazil (final test): growth of $1</h2>
+<p class="sub">USD, log scale, monthly. Same frozen rule with Ibovespa, USD and Selic.</p>
+<p class="legend"><span><i class="sw" style="background:var(--cds-chart-muted)"></i>Ibovespa buy &amp; hold</span><span><i class="sw sw0"></i>v7</span></p>
+<div class="chart" data-draw="growth-br" data-source="growth"></div>
+</div>
+<div class="card" id="dd-turkey" data-embeddable>
+<h2>Turkey: drawdown from previous peak</h2>
+<p class="sub">How far each was below its best value, month-end.</p>
+<p class="legend"><span><i class="sw" style="background:var(--cds-chart-muted)"></i>BIST 100 buy &amp; hold</span><span><i class="sw sw0"></i>v7</span></p>
+<div class="chart" data-draw="dd-tr" data-source="growth"></div>
+</div>
+<div class="card" id="dd-brazil" data-embeddable>
+<h2>Brazil: drawdown from previous peak</h2>
+<p class="sub">How far each was below its best value, month-end.</p>
+<p class="legend"><span><i class="sw" style="background:var(--cds-chart-muted)"></i>Ibovespa buy &amp; hold</span><span><i class="sw sw0"></i>v7</span></p>
+<div class="chart" data-draw="dd-br" data-source="growth"></div>
+</div>
+</section>
+
+<section class="card" id="summary-table" data-embeddable>
+<h2>Results by period</h2>
+<p class="sub">Sharpe uses a zero risk-free rate. CAGR is compound annual growth in USD. Max drawdown is the deepest fall from a peak.</p>
+<div class="tw"><table data-source="summary" data-row-key="country,period">
+<thead><tr><th data-field="country">Country</th><th data-field="period">Period</th><th class="n" data-field="v7_sharpe">v7 Sharpe</th><th class="n" data-field="index_sharpe">Index Sharpe</th><th class="n" data-field="v7_cagr">v7 CAGR</th><th class="n" data-field="index_cagr">Index CAGR</th><th class="n" data-field="v7_maxdd">v7 max DD</th><th class="n" data-field="index_maxdd">Index max DD</th></tr></thead>
+<tbody data-draw="summary-rows"></tbody>
+</table></div>
+</section>
+
+<section class="card" id="versions" data-embeddable>
+<h2>Every version tried in Turkey: Sharpe in and out of sample</h2>
+<p class="sub">Trend versions v0–v6 improved on 2005–2015 data and were all negative on 2016–2025. * v6 was formed after seeing results.</p>
+<p class="legend"><span><i class="sw sw1"></i>2005–2015 (design)</span><span><i class="sw sw0"></i>2016–2025 (test)</span></p>
+<div class="chart" data-draw="versions-chart" data-source="versions"></div>
+</section>
+
+<section class="grid2">
+<div class="card" id="episodes" data-embeddable>
+<h2>Crises and rallies, Turkey (USD)</h2>
+<p class="sub">Total return over each episode. v7 softens falls and misses part of rallies.</p>
+<div class="tw"><table data-source="episodes" data-row-key="episode">
+<thead><tr><th data-field="episode">Episode</th><th data-field="kind">Type</th><th class="n" data-field="v7_return">v7</th><th class="n" data-field="bist_return">BIST 100</th></tr></thead>
+<tbody data-draw="episode-rows"></tbody>
+</table></div>
+</div>
+<div class="card" id="allocation" data-embeddable>
+<h2>Where v7 was invested, by year</h2>
+<p class="sub">Share of trading days in each basket, Turkey.</p>
+<p class="legend"><span><i class="sw sw0"></i>BIST 100</span><span><i class="sw sw2"></i>US dollar</span><span><i class="sw sw3"></i>Lira money market</span></p>
+<div class="chart" data-draw="alloc-chart" data-source="allocation"></div>
+</div>
+</section>
+
+<section class="card" id="sim-2025" data-embeddable>
+<h2>2025: 100,000 TL invested on 2 January</h2>
+<p class="sub">Thousand TL, daily. In lira terms, because this is what a Turkish saver would see.</p>
+<p class="legend"><span><i class="sw sw0"></i>v7</span><span><i class="sw" style="background:var(--cds-chart-muted)"></i>BIST 100 buy &amp; hold</span><span><i class="sw sw3"></i>Lira money market</span><span><i class="sw sw2"></i>US dollar cash</span></p>
+<div class="chart" data-draw="sim-chart" data-source="sim2025"></div>
+</section>
+
+<details id="notes"><summary>Method notes and limitations</summary>
+<p>Signal at the month-end close, trade from the next day (no look-ahead). Costs: 0.10% per change in BIST weight, 0.20% per change in USD weight. In-sample 2005–2015, out-of-sample 2016–2025; Brazil was run once after the rule was frozen.</p>
+<p>XU100 is a price index without dividends, which favours buy &amp; hold once added. The lira money market return is a proxy from TCMB policy rates minus a 1% fee. About 33 configurations were tried in Turkey; all are logged in the repository. Simulated results only, not investment advice.</p>
+</details>
+</div>
+<script>
+(function(){
+  const C = dash.colors;
+  document.querySelectorAll('.tb .sw0').forEach(e=>e.style.background=C[0]);
+  document.querySelectorAll('.tb .sw1').forEach(e=>e.style.background=C[1]);
+  document.querySelectorAll('.tb .sw2').forEach(e=>e.style.background=C[2]);
+  document.querySelectorAll('.tb .sw3').forEach(e=>e.style.background=C[3]);
+  const num = v => (v===null||v===''||v===undefined) ? NaN : +v;
+  const pct0 = v => isNaN(v) ? '—' : d3.format('+.0%')(v).replace('-', '−');
+  const pctDD = v => isNaN(v) ? '—' : d3.format('.0%')(v).replace('-', '−');
+  const pct1 = v => isNaN(v) ? '—' : d3.format('.1%')(v).replace('-', '−');
+  const sh = v => isNaN(v) ? '—' : d3.format('.2f')(v).replace('-', '−');
+  const parse = d3.utcParse('%Y-%m-%d');
+
+  function row(id, pred){ const s = dash.data(id); if (s.status!=='ok') return null; return s.data.find(pred) || null; }
+  function sumRow(c,p){ return row('summary', r=>r.country===c && r.period===p); }
+  function setText(el, txt){ el.textContent = txt; el.classList.remove('dash-skeleton'); }
+
+  // sentence and KPI numbers
+  const P16 = '2016–2025', FULL = 'Full period';
+  [['tr-dd','Turkey',P16,'v7_maxdd',pctDD],['tr-dd-bh','Turkey',P16,'index_maxdd',pctDD],['br-sh','Brazil',FULL,'v7_sharpe',sh],['br-sh-bh','Brazil',FULL,'index_sharpe',sh],
+   ['k1','Turkey',P16,'v7_sharpe',sh],['k1b','Turkey',P16,'index_sharpe',sh],['k2','Turkey',P16,'v7_maxdd',pctDD],['k2b','Turkey',P16,'index_maxdd',pctDD],
+   ['k3','Brazil',FULL,'v7_sharpe',sh],['k3b','Brazil',FULL,'index_sharpe',sh]].forEach(([n,c,p,f,fmt])=>{
+    dash.draw(n, el=>{ const r = sumRow(c,p); setText(el, r ? fmt(num(r[f])) : '—'); });
+  });
+  const simLast = (f, el) => { const s = dash.data('sim2025'); const r = s.status==='ok' && s.data.length ? s.data[s.data.length-1] : null; setText(el, r ? d3.format(',.0f')(num(r[f])*1000)+' TL' : '—'); };
+  dash.draw('k4', el=>simLast('v7', el)); dash.draw('k4b', el=>simLast('BIST 100 buy & hold', el)); dash.draw('k4c', el=>simLast('TRY money market', el));
+
+  // generic line chart
+  function lineChart(el, series, opt){
+    el.replaceChildren();
+    const W = Math.max(280, el.clientWidth), H = opt.h || 260;
+    const all = series.flatMap(s=>s.pts);
+    if (!all.length){ el.textContent = opt.msg || '—'; return; }
+    const tip = document.createElement('div'); tip.className='tip'; tip.hidden = true;
+    const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label',opt.label);
+    const yExt = d3.extent(all, d=>d.y);
+    const y = (opt.log ? d3.scaleLog() : d3.scaleLinear()).domain(opt.yDomain || yExt).range([H-24, 8]);
+    if (!opt.log) y.nice();
+    const yAxis = d3.axisLeft(y).ticks(5, opt.log ? '~g' : undefined).tickFormat(opt.yfmt);
+    const tmp = svg.append('g').call(yAxis); let mL = 8; tmp.selectAll('text').each(function(){ mL = Math.max(mL, this.getComputedTextLength()); }); tmp.remove();
+    const m = {l: mL+14, r: 12};
+    const x = d3.scaleUtc().domain(d3.extent(all, d=>d.x)).range([m.l, W-m.r]);
+    svg.append('g').attr('transform',`translate(${m.l},0)`).call(yAxis.tickSize(-(W-m.l-m.r))).call(g=>{g.select('.domain').remove(); g.selectAll('line').style('stroke','var(--cds-chart-grid)');});
+    svg.append('g').attr('transform',`translate(0,${H-24})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W/90)))).call(g=>{g.select('.domain').style('stroke','var(--cds-chart-axis)'); g.selectAll('line').style('stroke','var(--cds-chart-axis)');});
+    if (opt.vline){ const vx = x(opt.vline); svg.append('line').attr('x1',vx).attr('x2',vx).attr('y1',8).attr('y2',H-24).style('stroke','var(--cds-chart-reference)').attr('stroke-dasharray','4 4'); }
+    if (opt.zero){ svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-reference)'); }
+    const line = d3.line().x(d=>x(d.x)).y(d=>y(d.y));
+    series.forEach(s=>svg.append('path').datum(s.pts).attr('d',line).attr('fill','none').style('stroke',s.color).attr('stroke-width',s.w||1.6));
+    const dot = svg.append('g').style('display','none');
+    series.forEach(s=>dot.append('circle').attr('r',3.5).style('fill',s.color));
+    el.appendChild(tip);
+    const base = series[0].pts; const bis = d3.bisector(d=>d.x).center;
+    svg.append('rect').attr('x',m.l).attr('y',0).attr('width',W-m.l-m.r).attr('height',H-24).attr('fill','transparent')
+      .on('pointermove', ev=>{
+        const [px] = d3.pointer(ev); const t = x.invert(px);
+        const lines = [opt.dfmt(t)];
+        dot.style('display',null);
+        series.forEach((s,i)=>{ const p = s.pts[bis(s.pts,t)]; if(!p) return; dot.selectAll('circle').filter((_,j)=>j===i).attr('cx',x(p.x)).attr('cy',y(p.y)); lines.push(s.name+': '+opt.tfmt(p.y)); });
+        tip.replaceChildren(...lines.map((l,i)=>{ const d=document.createElement('div'); d.textContent=l; if(i===0) d.style.fontWeight='600'; return d; }));
+        tip.hidden = false;
+        const scale = el.clientWidth / W; let left = px*scale + 12; if (left + tip.offsetWidth > el.clientWidth) left = px*scale - tip.offsetWidth - 12;
+        tip.style.left = Math.max(0,left)+'px'; tip.style.top = '8px';
+      })
+      .on('pointerleave', ()=>{ tip.hidden = true; dot.style('display','none'); });
+  }
+  function statusMsg(id){ const s = dash.data(id); return s.status==='error' ? 'This chart could not load its data.' : '—'; }
+
+  function growthSeries(country, field){
+    const s = dash.data('growth'); if (s.status!=='ok') return null;
+    const g = d3.group(s.data.filter(r=>r.country===country), r=>r.series);
+    const mk = (name) => (g.get(name)||[]).map(r=>({x:parse(r.date), y:num(r[field])})).filter(p=>p.x && !isNaN(p.y));
+    return [
+      {name: country==='Turkey' ? 'BIST 100 buy & hold' : 'Ibovespa buy & hold', color:'var(--cds-chart-muted)', pts: mk('Index buy & hold'), w:1.2},
+      {name:'v7', color:C[0], pts: mk('v7'), w:1.8}
+    ];
+  }
+  const mfmt = d3.utcFormat('%b %Y');
+  [['growth-tr','Turkey'],['growth-br','Brazil']].forEach(([n,c])=>dash.draw(n, el=>{
+    const ser = growthSeries(c,'growth_of_1usd'); if(!ser){ el.replaceChildren(); el.textContent = statusMsg('growth'); return; }
+    lineChart(el, ser, {log:true, label:`${c}: growth of 1 US dollar for v7 and the index buy and hold, log scale`, yfmt:d3.format('$.2~f'), tfmt:d3.format('$.2f'), dfmt:mfmt, vline:new Date(Date.UTC(2016,0,1))});
+  }));
+  [['dd-tr','Turkey'],['dd-br','Brazil']].forEach(([n,c])=>dash.draw(n, el=>{
+    const ser = growthSeries(c,'drawdown'); if(!ser){ el.replaceChildren(); el.textContent = statusMsg('growth'); return; }
+    lineChart(el, ser, {h:200, label:`${c}: drawdown from previous peak for v7 and the index`, yDomain:[-0.85,0], yfmt:d3.format('.0%'), tfmt:pctDD, dfmt:mfmt, vline:new Date(Date.UTC(2016,0,1))});
+  }));
+
+  dash.draw('sim-chart', el=>{
+    const s = dash.data('sim2025'); if (s.status!=='ok'){ el.replaceChildren(); el.textContent = statusMsg('sim2025'); return; }
+    const mk = f => s.data.map(r=>({x:parse(r.date), y:num(r[f])})).filter(p=>p.x && !isNaN(p.y));
+    lineChart(el, [
+      {name:'v7', color:C[0], pts:mk('v7'), w:2},
+      {name:'BIST 100', color:'var(--cds-chart-muted)', pts:mk('BIST 100 buy & hold'), w:1.2},
+      {name:'Money market', color:C[3], pts:mk('TRY money market'), w:1.4},
+      {name:'USD cash', color:C[2], pts:mk('USD cash'), w:1.4}
+    ], {label:'Value of 100,000 lira through 2025 for v7, BIST 100, the lira money market and US dollar cash', yfmt:d => d3.format(',.0f')(d)+'k', tfmt:d=>d3.format(',.1f')(d)+'k TL', dfmt:d3.utcFormat('%d %b %Y')});
+  });
+
+  // grouped bars: versions
+  dash.draw('versions-chart', el=>{
+    el.replaceChildren();
+    const s = dash.data('versions'); if (s.status!=='ok'){ el.textContent = statusMsg('versions'); return; }
+    const rows = s.data.map(r=>({v:r.version, idea:r.idea, a:num(r.sharpe_2005_2015), b:num(r.sharpe_2016_2025)}));
+    const W = Math.max(300, el.clientWidth), H = 280, m = {l:44, r:8, t:10, b:30};
+    const x = d3.scaleBand().domain(rows.map(r=>r.v)).range([m.l, W-m.r]).padding(0.25);
+    const xi = d3.scaleBand().domain(['a','b']).range([0, x.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([Math.min(-0.5, d3.min(rows,r=>Math.min(r.a,r.b))), Math.max(0.7, d3.max(rows,r=>Math.max(r.a,r.b)))]).nice().range([H-m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Sharpe ratio of each strategy version on 2005 to 2015 and 2016 to 2025 data');
+    svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(d3.format('.1f')).tickSize(-(W-m.l-m.r))).call(g=>{g.select('.domain').remove(); g.selectAll('line').style('stroke','var(--cds-chart-grid)');});
+    svg.append('line').attr('x1',m.l).attr('x2',W-m.r).attr('y1',y(0)).attr('y2',y(0)).style('stroke','var(--cds-chart-axis)');
+    svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1.2em');
+    const tip = document.createElement('div'); tip.className='tip'; tip.hidden = true; el.appendChild(tip);
+    const g = svg.append('g');
+    rows.forEach(r=>[['a',C[1],'2005–2015'],['b',C[0],'2016–2025']].forEach(([k,col,lab])=>{
+      const v = r[k]; if (isNaN(v)) return;
+      g.append('rect').attr('x', x(r.v)+xi(k)).attr('width', xi.bandwidth()).attr('y', Math.min(y(v),y(0))).attr('height', Math.abs(y(v)-y(0))).style('fill',col)
+        .on('pointerenter', ev=>{ tip.replaceChildren(); const a=document.createElement('div'); a.style.fontWeight='600'; a.textContent=r.v+' '+r.idea; const b=document.createElement('div'); b.textContent=lab+' Sharpe: '+sh(v); tip.append(a,b); tip.hidden=false;
+          const sc = el.clientWidth/W; let left=(x(r.v)+xi(k))*sc+14; if(left+tip.offsetWidth>el.clientWidth) left=(x(r.v)+xi(k))*sc-tip.offsetWidth-6; tip.style.left=Math.max(0,left)+'px'; tip.style.top='6px'; })
+        .on('pointerleave', ()=>{ tip.hidden=true; });
+    }));
+  });
+
+  // stacked bars: allocation
+  dash.draw('alloc-chart', el=>{
+    el.replaceChildren();
+    const s = dash.data('allocation'); if (s.status!=='ok'){ el.textContent = statusMsg('allocation'); return; }
+    const keys = ['bist_share','usd_share','try_mm_share'], names = {bist_share:'BIST 100', usd_share:'US dollar', try_mm_share:'Money market'}, cols = {bist_share:C[0], usd_share:C[2], try_mm_share:C[3]};
+    const rows = s.data.map(r=>({year:String(r.year), bist_share:num(r.bist_share), usd_share:num(r.usd_share), try_mm_share:num(r.try_mm_share)}));
+    const W = Math.max(300, el.clientWidth), H = 260, m = {l:40, r:8, t:8, b:24};
+    const x = d3.scaleBand().domain(rows.map(r=>r.year)).range([m.l, W-m.r]).padding(0.15);
+    const y = d3.scaleLinear().domain([0,1]).range([H-m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox',`0 0 ${W} ${H}`).attr('height',H).attr('role','img').attr('aria-label','Share of each year v7 held BIST 100, US dollars or the lira money market');
+    svg.append('g').attr('transform',`translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('.0%'))).call(g=>g.select('.domain').remove());
+    const step = Math.ceil(rows.length / Math.max(1, Math.floor((W-m.l)/40)));
+    svg.append('g').attr('transform',`translate(0,${H-m.b})`).call(d3.axisBottom(x).tickValues(rows.map(r=>r.year).filter((_,i)=>i%step===0)).tickFormat(v=>"'"+v.slice(2)).tickSize(0)).call(g=>g.select('.domain').remove()).selectAll('text').attr('dy','1em');
+    const st = d3.stack().keys(keys)(rows);
+    const tip = document.createElement('div'); tip.className='tip'; tip.hidden = true; el.appendChild(tip);
+    st.forEach(layer=>svg.append('g').selectAll('rect').data(layer).join('rect').attr('x',d=>x(d.data.year)).attr('width',x.bandwidth()).attr('y',d=>y(d[1])).attr('height',d=>Math.max(0,y(d[0])-y(d[1]))).style('fill',cols[layer.key])
+      .on('pointerenter',(ev,d)=>{ tip.replaceChildren(); const a=document.createElement('div'); a.style.fontWeight='600'; a.textContent=d.data.year; tip.append(a); keys.forEach(k=>{ const b=document.createElement('div'); b.textContent=names[k]+': '+d3.format('.0%')(d.data[k]); tip.append(b); }); tip.hidden=false;
+        const sc=el.clientWidth/W; let left=x(d.data.year)*sc+x.bandwidth()*sc+6; if(left+tip.offsetWidth>el.clientWidth) left=x(d.data.year)*sc-tip.offsetWidth-6; tip.style.left=Math.max(0,left)+'px'; tip.style.top='6px'; })
+      .on('pointerleave',()=>{ tip.hidden=true; }));
+  });
+
+  // tables
+  function td(text, cls){ const c = document.createElement('td'); c.textContent = text; if (cls) c.className = cls; return c; }
+  dash.draw('summary-rows', tb=>{
+    const s = dash.data('summary'); tb.replaceChildren();
+    if (s.status!=='ok'){ const tr=document.createElement('tr'); const c=td(s.status==='error'?'This table could not load its data.':'—'); c.colSpan=8; tr.append(c); tb.append(tr); return; }
+    s.data.forEach(r=>{ const tr = document.createElement('tr'); if (r.period===P16) tr.className='hl';
+      const better = (a,b,hi)=> (hi ? a>b : a>b) ? 'n good' : 'n';
+      tr.append(td(r.country), td(r.period), td(sh(num(r.v7_sharpe)), num(r.v7_sharpe)>num(r.index_sharpe)?'n good':'n'), td(sh(num(r.index_sharpe)),'n'),
+        td(pct1(num(r.v7_cagr)),'n'), td(pct1(num(r.index_cagr)),'n'), td(pctDD(num(r.v7_maxdd)), num(r.v7_maxdd)>num(r.index_maxdd)+0.005?'n good':'n'), td(pctDD(num(r.index_maxdd)),'n'));
+      tb.append(tr); });
+  });
+  dash.draw('episode-rows', tb=>{
+    const s = dash.data('episodes'); tb.replaceChildren();
+    if (s.status!=='ok'){ const tr=document.createElement('tr'); const c=td(s.status==='error'?'This table could not load its data.':'—'); c.colSpan=4; tr.append(c); tb.append(tr); return; }
+    s.data.forEach(r=>{ const tr=document.createElement('tr'); const crisis = r.kind==='crisis';
+      tr.append(td(r.episode), td(crisis?'Crisis':'Rally'), td(pct0(num(r.v7_return)),'n'), td(pct0(num(r.bist_return)),'n')); tb.append(tr); });
+  });
+})();
+</script>
