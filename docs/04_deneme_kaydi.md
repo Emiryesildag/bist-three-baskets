@@ -24,3 +24,10 @@ arasından seçildiğini göstermektir (overfitting / data snooping riskini değ
 - v7, Brezilya sonucu görüldükten sonra **donduruldu**. Bundan sonra yapılacak her değişiklik yeni araştırmadır.
 - v6 hariç bütün fikirler spec dosyalarında (docs/01–03) sonuçlardan önce yazıldı. v6 sonradan üretildi
   ve raporda keşif bulgusu olarak etiketlendi.
+
+## Ek (22.12, teslim öncesi inceleme)
+
+- Brezilya ana sonucu artık **ham kur verisiyle** raporlanıyor (Sharpe 0.31 vs 0.25). Önceki sürümdeki merkezi
+  medyan temizliği sonraki iki günün verisini kullandığı için yalnızca duyarlılık testi olarak tutuldu (Sharpe 0.32).
+- Sadece geçmişe bakan (trailing) temizlik denendi ve reddedildi: 778 günü işaretliyor, yani gerçek kur hareketlerini siliyor.
+- Kural değişmedi. Bu iki çalıştırma deneme sayısına "Brezilya: 1 ana test + 2 veri temizliği duyarlılığı" olarak eklendi.
